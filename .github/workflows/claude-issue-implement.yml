@@ -27,7 +27,7 @@ jobs:
           node-version-file: .nvmrc
 
       - name: Run Claude implementation
-        uses: anthropics/claude-code-action@987ec34d85571633d5c4b782331b052a56c3fc40 # v1
+        uses: anthropics/claude-code-action@42fe31ceb91c00e91831f65c280aa1daebd1b29f # v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_args: --allowed-tools "Bash,Edit,Write,Read,Grep,Glob"
@@ -95,7 +95,7 @@ jobs:
           persist-credentials: false
 
       - name: Run Claude wontfix response
-        uses: anthropics/claude-code-action@987ec34d85571633d5c4b782331b052a56c3fc40 # v1
+        uses: anthropics/claude-code-action@42fe31ceb91c00e91831f65c280aa1daebd1b29f # v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_args: --allowed-tools "Bash(gh issue:*),Bash(gh search:*)"
