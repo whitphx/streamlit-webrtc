@@ -19,7 +19,7 @@ jobs:
           persist-credentials: false
 
       - name: Run Claude triage
-        uses: anthropics/claude-code-action@987ec34d85571633d5c4b782331b052a56c3fc40 # v1
+        uses: anthropics/claude-code-action@a1c1ca95b1c7d4bc259239f197fef687e3c00ebf # v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_args: --allowed-tools "Bash(gh issue:*),Bash(gh label:*),Bash(gh search:*)"
