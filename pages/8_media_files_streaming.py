@@ -19,24 +19,24 @@ logger = logging.getLogger(__name__)
 
 
 MEDIAFILES: Dict[str, Dict] = {
-    "big_buck_bunny_720p_2mb.mp4 (local)": {
-        "url": "https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_2mb.mp4",  # noqa: E501
-        "local_file_path": ROOT / "data/big_buck_bunny_720p_2mb.mp4",
+    "sintel_trailer.mp4 (local)": {
+        "url": "https://media.w3.org/2010/05/sintel/trailer.mp4",
+        "local_file_path": ROOT / "data/sintel_trailer.mp4",
         "type": "video",
     },
-    "big_buck_bunny_720p_10mb.mp4 (local)": {
-        "url": "https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_10mb.mp4",  # noqa: E501
-        "local_file_path": ROOT / "data/big_buck_bunny_720p_10mb.mp4",
+    "big_buck_bunny_trailer.mp4 (local)": {
+        "url": "https://media.w3.org/2010/05/bunny/trailer.mp4",
+        "local_file_path": ROOT / "data/big_buck_bunny_trailer.mp4",
         "type": "video",
     },
-    "file_example_MP3_700KB.mp3 (local)": {
-        "url": "https://file-examples-com.github.io/uploads/2017/11/file_example_MP3_700KB.mp3",  # noqa: E501
-        "local_file_path": ROOT / "data/file_example_MP3_700KB.mp3",
+    "outfoxing.mp3 (local)": {
+        "url": "https://raw.githubusercontent.com/mdn/webaudio-examples/f8719649659b662a9ddc4b32118acc8eae9acb31/audio-basics/outfoxing.mp3",  # noqa: E501
+        "local_file_path": ROOT / "data/outfoxing.mp3",
         "type": "audio",
     },
-    "file_example_MP3_5MG.mp3 (local)": {
-        "url": "https://file-examples-com.github.io/uploads/2017/11/file_example_MP3_5MG.mp3",  # noqa: E501
-        "local_file_path": ROOT / "data/file_example_MP3_5MG.mp3",
+    "SoundHelix-Song-1.mp3 (local)": {
+        "url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+        "local_file_path": ROOT / "data/SoundHelix-Song-1.mp3",
         "type": "audio",
     },
     "rtsp://wowzaec2demo.streamlock.net/vod/mp4:BigBuckBunny_115k.mov": {
@@ -79,10 +79,14 @@ def video_frame_callback(frame: av.VideoFrame) -> av.VideoFrame:
         pass
     elif _type == "cartoon":
         # prepare color
-        img_color = cv2.pyrDown(cv2.pyrDown(img))
+        img_half = cv2.pyrDown(img)
+        img_color = cv2.pyrDown(img_half)
         for _ in range(6):
             img_color = cv2.bilateralFilter(img_color, 9, 9, 7)
-        img_color = cv2.pyrUp(cv2.pyrUp(img_color))
+        # pyrUp doubles the size by default, which overshoots the original frame
+        # when its width or height is not a multiple of 4.
+        img_color = cv2.pyrUp(img_color, dstsize=img_half.shape[1::-1])
+        img_color = cv2.pyrUp(img_color, dstsize=img.shape[1::-1])
 
         # prepare edges
         img_edges = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY)
